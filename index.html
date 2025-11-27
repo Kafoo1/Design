@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Claude Clone</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400&family=Inter:wght@100..900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+              serif: ['Merriweather', 'serif'],
+              mono: ['JetBrains Mono', 'monospace'],
+            },
+            colors: {
+              claude: {
+                bg: 'var(--bg-primary)',
+                sidebar: 'var(--bg-sidebar)',
+                text: 'var(--text-primary)',
+                textSec: 'var(--text-secondary)',
+                accent: '#DA7756',
+                border: 'var(--border-color)',
+                input: 'var(--bg-input)',
+                userBubble: 'var(--bg-user-bubble)',
+              }
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      :root {
+        --bg-primary: #F5F3F0; /* Warm beige */
+        --bg-sidebar: #F0EFEA;
+        --bg-input: #FFFFFF;
+        --bg-user-bubble: #F0EFEA;
+        --text-primary: #383838;
+        --text-secondary: #6b7280;
+        --border-color: #E6E4E0;
+      }
+
+      .dark {
+        --bg-primary: #222221; /* Dark charcoal/warm black */
+        --bg-sidebar: #1A1A19;
+        --bg-input: #2F2F2E;
+        --bg-user-bubble: #2F2F2E;
+        --text-primary: #ECECEC;
+        --text-secondary: #A1A1AA;
+        --border-color: #333332;
+      }
+
+      body {
+        background-color: var(--bg-primary);
+        color: var(--text-primary);
+        transition: background-color 0.3s ease, color 0.3s ease;
+      }
+
+      /* Custom Scrollbar */
+      ::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: rgba(156, 163, 175, 0.5);
+        border-radius: 4px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: rgba(156, 163, 175, 0.8);
+      }
+      
+      .prose p {
+        margin-bottom: 1em;
+        line-height: 1.7;
+      }
+      .prose ul {
+        list-style-type: disc;
+        padding-left: 1.5em;
+        margin-bottom: 1em;
+      }
+      .prose ol {
+        list-style-type: decimal;
+        padding-left: 1.5em;
+        margin-bottom: 1em;
+      }
+      .prose code {
+        background-color: rgba(0,0,0,0.06);
+        padding: 0.2em 0.4em;
+        border-radius: 4px;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.85em;
+      }
+      .dark .prose code {
+        background-color: rgba(255,255,255,0.1);
+      }
+      .prose pre {
+        background-color: #2D2D2D; /* Always dark for code blocks */
+        color: #E6E6E6;
+        padding: 1em;
+        border-radius: 8px;
+        overflow-x: auto;
+        margin-bottom: 1.5em;
+        font-size: 0.9em;
+      }
+      .prose pre code {
+        background-color: transparent;
+        padding: 0;
+        color: inherit;
+      }
+      .prose strong {
+        font-weight: 700;
+        color: inherit;
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/client": "https://aistudiocdn.com/react-dom@^19.2.0/client",
+    "react-dom": "https://aistudiocdn.com/react-dom@^19.2.0",
+    "uuid": "https://aistudiocdn.com/uuid@^13.0.0",
+    "lucide-react": "https://aistudiocdn.com/lucide-react@^0.554.0",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.30.0",
+    "react-markdown": "https://aistudiocdn.com/react-markdown@^10.1.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/"
+  }
+}
+</script>
+</head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
